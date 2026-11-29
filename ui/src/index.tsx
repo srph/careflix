@@ -21,6 +21,7 @@ import { AppSettingsPage } from '~/screens/app.settings/app-settings-page'
 import { AppSettingsProfilePage } from '~/screens/app.settings-profile/app-settings-profile-page'
 import { AppSettingsFaqPage } from '~/screens/app.settings-faq/app-settings-faq-page'
 import { AppDownloadPage } from '~/screens/app.download/app-download-page'
+import { AppAdminPage } from '~/screens/app.admin/app-admin-page'
 import { LoginPage } from '~/screens/login/login-page'
 import { LogoutPage } from '~/screens/logout/logout-page'
 import { AuthCallbackPage } from '~/screens/auth.callback/auth-callback-page'
@@ -81,6 +82,7 @@ const router = createBrowserRouter([
               { path: '/settings/profile', element: <AppSettingsProfilePage /> },
               { path: '/settings/password', element: <Navigate to="/settings" replace /> },
               { path: '/settings/faq', element: <AppSettingsFaqPage /> },
+              { path: '/admin', element: <AppAdminPage /> },
               {
                 path: '/watch/:partyId',
                 element: (

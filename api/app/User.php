@@ -87,6 +87,12 @@ class User extends Authenticatable
         return $query->where('id', '!=', request()->user()->id);
     }
 
+    // Not the old `is_admin` column: there's no admin role yet, just a list of emails.
+    public function canViewAdmin() {
+        $emails = array_map('strtolower', config('config.admin_emails', []));
+        return $this->email !== null && in_array(strtolower($this->email), $emails, true);
+    }
+
     /**
      * Check user is the recipient of an invitation
      */

@@ -28,5 +28,8 @@ export const queryKeys = {
     invitations: (partyId: AppId) => ['watch-party-invitations', String(partyId)] as const,
     inviteRecents: (partyId: AppId) => ['watch-party-invite-recents', String(partyId)] as const,
     inviteSearch: (partyId: AppId, term: string) => ['watch-party-invite-search', String(partyId), term] as const
+  },
+  admin: {
+    overview: () => ['admin-overview'] as const
   }
 }

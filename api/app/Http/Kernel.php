@@ -63,6 +63,7 @@ class Kernel extends HttpKernel
         'throttle.auth' => \App\Http\Middleware\ThrottleAuthRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'request.access' => \App\Http\Middleware\EnsureRequestAccess::class,
+        'admin' => \App\Http\Middleware\EnsureAdmin::class,
 
         'party.member' => \App\Http\Middleware\MemberOfParty::class,
         'party.invitation.recipient' => \App\Http\Middleware\RecipientOfInvitation::class

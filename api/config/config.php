@@ -43,6 +43,16 @@ return [
   | Unique request code for user registration.
   |
   */
-  'request_access_code' => env('APP_REQUEST_ACCESS_CODE', '')
+  'request_access_code' => env('APP_REQUEST_ACCESS_CODE', ''),
+
+  /*
+  |--------------------------------------------------------------------------
+  | Admin emails
+  |--------------------------------------------------------------------------
+  |
+  | Accounts that may open the admin page. There's no admin role yet.
+  |
+  */
+  'admin_emails' => ['seraphipod@gmail.com']
 
 ];

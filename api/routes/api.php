@@ -52,6 +52,8 @@ Route::middleware(['auth:api', 'request.access'])->group(function() {
     Route::get('me/parties', 'MeController@parties');
     Route::get('me/recent-party', 'MeController@getRecentParty');
     Route::put('me/dismiss-recent-party', 'MeController@dismissRecentParty');
+
+    Route::get('admin', 'AdminController@index')->middleware('admin');
 });
 
 Route::post('hooks/pusher/presence', 'Hooks\PusherController@dispatcher');

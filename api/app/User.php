@@ -93,6 +93,11 @@ class User extends Authenticatable
         return $this->email !== null && in_array(strtolower($this->email), $emails, true);
     }
 
+    // Only the signed-in user's own responses append this, so the UI can link to the admin page.
+    public function getCanViewAdminAttribute() {
+        return $this->canViewAdmin();
+    }
+
     /**
      * Check user is the recipient of an invitation
      */

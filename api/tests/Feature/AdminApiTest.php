@@ -49,6 +49,24 @@ class AdminApiTest extends TestCase
         $this->getJson('/api/admin')->assertStatus(404);
     }
 
+    public function test_me_says_whether_the_user_can_view_the_admin_page()
+    {
+        Passport::actingAs($this->user('Someone'));
+        $this->getJson('/api/me')->assertOk()->assertJson(['can_view_admin' => false]);
+
+        Passport::actingAs($this->user('Admin', 'admin@example.test'));
+        $this->getJson('/api/me')->assertOk()->assertJson(['can_view_admin' => true]);
+    }
+
+    public function test_other_users_never_carry_the_flag()
+    {
+        $host = $this->user('Host');
+        $party = $this->party($host);
+        Passport::actingAs($this->user('Admin', 'admin@example.test'));
+
+        $this->assertArrayNotHasKey('can_view_admin', $party->fresh()->toArray()['members'][0]);
+    }
+
     public function test_guests_are_unauthenticated()
     {
         $this->getJson('/api/admin')->assertStatus(401);

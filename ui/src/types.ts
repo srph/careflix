@@ -38,6 +38,8 @@ interface AppUser {
   avatar: string
   invitations?: AppPartyInvitation[]
   is_online: boolean
+  /** Only on the signed-in user: whether they may open /admin. */
+  can_view_admin?: boolean
   created_at: string
   updated_at: string
 }

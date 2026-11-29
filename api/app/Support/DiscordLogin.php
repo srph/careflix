@@ -84,7 +84,7 @@ class DiscordLogin
             'access_token' => $result->accessToken,
             'token_type' => 'Bearer',
             'expires_at' => $result->token->expires_at->toIso8601String(),
-            'user' => $user->load('invitations'),
+            'user' => $user->load('invitations')->append('can_view_admin'),
         ];
     }
 }

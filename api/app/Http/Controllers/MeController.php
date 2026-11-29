@@ -15,7 +15,7 @@ class MeController extends Controller
      */
     public function data(Request $request)
     {
-        return $request->user()->load('invitations');
+        return $request->user()->load('invitations')->append('can_view_admin');
     }
 
     public function parties(Request $request) {

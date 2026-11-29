@@ -61,10 +61,6 @@ export function AppSettingsPage() {
           </div>
 
           <div>
-            <Link to="/settings/profile" className={ITEM}>
-              <MenuItem icon="fa-cog">Account settings</MenuItem>
-            </Link>
-
             {!isPWA && (
               <Link to="/download" className={ITEM}>
                 <MenuItem icon="fa-android">Download the app</MenuItem>
@@ -78,6 +74,12 @@ export function AppSettingsPage() {
             <a href={config.links.changelogs} target="_blank" className={ITEM}>
               <MenuItem icon="fa-newspaper-o">Changelogs</MenuItem>
             </a>
+
+            {user.can_view_admin && (
+              <Link to="/admin" className={ITEM}>
+                <MenuItem icon="fa-lock">Admin</MenuItem>
+              </Link>
+            )}
 
             <Link to="/logout" className={ITEM}>
               <MenuItem icon="fa-long-arrow-left">Logout</MenuItem>

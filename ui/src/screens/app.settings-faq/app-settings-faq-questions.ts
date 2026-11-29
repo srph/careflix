@@ -57,7 +57,7 @@ export const appSettingsFaqQuestions = [
   {
     title: 'How do I sign in?',
     content: [
-      'Continue with Discord. Careflix uses your Discord profile and email when available; your Discord password stays with Discord.'
+      'With your Discord account. Careflix only gets your Discord name, picture and email (if Discord shares it). Your Discord password never reaches Careflix.'
     ]
   },
   {
@@ -84,7 +84,7 @@ export const appSettingsFaqQuestions = [
       `Everything is fine, but here are some exceptions:`,
       `I try my best to list only high-quality titles (720p or 1080p). Early release RIPs suck, so nada.`,
       `As for series, it may get really get expensive if a requested series has more than 50 episodes.`,
-      `But if I have enough friends requesting it from me (and I'm in a good mood), I can give it a shot.`
+      `But if I have enough friends requesting it from me, I can give it a shot.`
     ]
   },
   {

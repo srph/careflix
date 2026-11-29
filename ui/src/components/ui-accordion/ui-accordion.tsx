@@ -1,49 +1,36 @@
 import * as React from 'react'
-import { useState } from 'react'
-import { cn } from '~/utils/cn'
-import { UiPlainButton } from '~/components/ui-plain-button/ui-plain-button'
+import { Accordion } from '@base-ui/react/accordion'
 
+/** Sections that open on their own; any number can be open at once. */
 export function UiAccordion(props: ReactComponentWrapper) {
-  return <div>{props.children}</div>
+  return <Accordion.Root multiple>{props.children}</Accordion.Root>
 }
 
 interface SectionProps {
-  icon: React.ReactNode
+  icon?: React.ReactNode
   title: string
   children: React.ReactNode
 }
 
-UiAccordion.Section = function (props: SectionProps) {
-  const [isOpen, setIsOpen] = useState(false)
-
-  function handleClick() {
-    setIsOpen(!isOpen)
-  }
-
+// A closed panel unmounts, so its links leave the tab order. Its height animates from Base UI's measured
+// `--accordion-panel-height`.
+UiAccordion.Section = function UiAccordionSection(props: SectionProps) {
   return (
-    <div className="border-b border-neutral-800">
-      <UiPlainButton className="flex w-full items-center py-2 text-left" onClick={handleClick}>
-        <span className="mr-4 text-base leading-none text-neutral-400">{props.icon}</span>
-        <h4 className="text-base font-bold">{props.title}</h4>
+    <Accordion.Item className="border-b border-neutral-800">
+      <Accordion.Header>
+        <Accordion.Trigger className="group flex w-full cursor-pointer items-center gap-4 py-3.5 text-left text-base font-bold">
+          {props.icon && <span className="leading-none text-neutral-400">{props.icon}</span>}
+          <span className="flex-1">{props.title}</span>
+          <i
+            className="fa fa-angle-down px-2 leading-none text-neutral-400 transition-transform duration-200 ease-out-soft group-data-panel-open:rotate-180"
+            aria-hidden="true"
+          />
+        </Accordion.Trigger>
+      </Accordion.Header>
 
-        <div className="ml-auto p-2">
-          {isOpen ? <i className="fa fa-angle-up" /> : <i className="fa fa-angle-down" />}
-        </div>
-      </UiPlainButton>
-
-      <div
-        className={cn('overflow-y-hidden transition-[max-height] duration-200', isOpen ? 'max-h-500 py-4' : 'max-h-0')}>
-        {props.children}
-
-        <UiPlainButton
-          onClick={handleClick}
-          className="block w-full pt-1 text-center text-xs text-neutral-400 uppercase">
-          Close
-          <span className="ml-2">
-            <i className="fa fa-angle-up" />
-          </span>
-        </UiPlainButton>
-      </div>
-    </div>
+      <Accordion.Panel className="h-(--accordion-panel-height) overflow-hidden transition-[height] duration-200 ease-out-soft data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none">
+        <div className="pb-5">{props.children}</div>
+      </Accordion.Panel>
+    </Accordion.Item>
   )
 }

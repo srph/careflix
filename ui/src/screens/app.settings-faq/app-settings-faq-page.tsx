@@ -27,7 +27,7 @@ export function AppSettingsFaqPage() {
 
         <UiAccordion>
           {faqs.map((faq, i) => (
-            <UiAccordion.Section icon={<i className="fa fa-android" />} title={faq.title} key={i}>
+            <UiAccordion.Section title={faq.title} key={i}>
               {faq.content.map((p, j) => (
                 <p
                   className="text-sm not-last:mb-4 [&_a]:border-b [&_a]:border-dashed [&_a]:border-neutral-400"

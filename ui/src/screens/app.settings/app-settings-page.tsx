@@ -7,11 +7,14 @@ import { AppHeadingSettings } from '~/screens/app/app-heading-settings'
 
 import { useAuthUser } from '~/lib/auth/auth-queries'
 import { useIsPWA } from '~/hooks/use-is-pwa'
+import { DiscordMark } from '~/components/discord-mark/discord-mark'
 
 import { config } from '~/config'
 import asset_author from '~/assets/author.jpg'
 
 const ITEM = 'flex items-center border-b border-neutral-900 p-4 text-white first:border-t'
+const SOCIAL =
+  'inline-flex size-9 items-center justify-center rounded-full text-base leading-none text-neutral-400 transition-colors hover:bg-neutral-900 hover:text-white'
 
 function MenuItem({ icon, children }: { icon: string; children: React.ReactNode }) {
   return (
@@ -94,6 +97,18 @@ export function AppSettingsPage() {
             <h6 className="font-label text-xs font-bold tracking-label text-neutral-400 uppercase">
               Crafted by Kier Borromeo
             </h6>
+
+            <div className="mt-2 flex justify-center gap-1">
+              <a href={config.links.github} target="_blank" rel="noreferrer" aria-label="GitHub" className={SOCIAL}>
+                <i className="fa fa-github" aria-hidden="true" />
+              </a>
+              <a href={config.links.discord} target="_blank" rel="noreferrer" aria-label="Discord" className={SOCIAL}>
+                <DiscordMark />
+              </a>
+              <a href={config.links.twitter} target="_blank" rel="noreferrer" aria-label="Twitter" className={SOCIAL}>
+                <i className="fa fa-twitter" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </UiContainer>

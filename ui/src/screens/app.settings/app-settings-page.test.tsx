@@ -26,6 +26,13 @@ describe('AppSettingsPage', () => {
     expect(screen.queryByRole('link', { name: 'Account settings' })).toBeNull()
   })
 
+  it('links to GitHub, Discord and Twitter', () => {
+    renderPage()
+    for (const name of ['GitHub', 'Discord', 'Twitter']) {
+      expect(screen.getByRole('link', { name }).getAttribute('href')).toMatch(/^https:\/\//)
+    }
+  })
+
   it('shows the admin link when the API says so', () => {
     session.user = { ...session.user, can_view_admin: true }
     renderPage()

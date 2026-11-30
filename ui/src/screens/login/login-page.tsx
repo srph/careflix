@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useLocation } from 'react-router'
 import { beginDiscord } from '~/lib/auth/discord'
+import { LoginShowcase } from './login-showcase'
 import { LoginSplash } from './login-splash'
 
 export function LoginPage() {
@@ -17,5 +18,12 @@ export function LoginPage() {
       setState('cancelled')
     }
   }
-  return <LoginSplash state={state} error={error} onDiscord={connect} />
+  return (
+    <LoginSplash
+      state={state}
+      error={error}
+      onDiscord={connect}
+      after={<LoginShowcase state={state} onDiscord={connect} />}
+    />
+  )
 }

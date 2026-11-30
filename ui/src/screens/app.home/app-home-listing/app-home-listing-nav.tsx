@@ -6,6 +6,7 @@ import { useAuth } from '~/lib/auth/auth-queries'
 import { type ListingTab } from '../app-home-queries'
 import { AppHomeListingSearch } from './app-home-listing-search'
 import { AppHomeJoinPartyModal } from '../app-home-join-party-modal'
+import { AppHomeShowcase } from '../app-home-showcase'
 
 const tabs: Array<[ListingTab, string]> = [
   ['all', 'All'],
@@ -60,7 +61,10 @@ export function AppHomeListingNav({
           </UiPlainButton>
         ))}
       </div>
-      <AppHomeJoinPartyModal />
+      <div className="ml-auto flex flex-none items-center gap-2 sm:gap-2.5">
+        <AppHomeShowcase />
+        <AppHomeJoinPartyModal />
+      </div>
       <AppHomeListingSearch onShowSelect={onShowSelect} />
       <Link to="/settings" className="flex flex-none items-center sm:-ml-2 xl:-ml-5" aria-label="Account settings">
         <UiAvatar user={auth.user} className="size-7.5 sm:size-8.5" />

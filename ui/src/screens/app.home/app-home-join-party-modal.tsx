@@ -22,7 +22,7 @@ export function AppHomeJoinPartyModal() {
   }
   return (
     <>
-      <span className="ml-auto flex flex-none">
+      <span className="flex flex-none">
         <UiButton
           ref={trigger}
           variant="primary"

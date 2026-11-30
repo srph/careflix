@@ -7,6 +7,10 @@ export const config = {
     pusherKey: import.meta.env.VITE_PUSHER_KEY,
     pusherCluster: import.meta.env.VITE_PUSHER_CLUSTER
   },
+  showcase: {
+    // The showcase film, a 720p copy of showcase/careflix-showcase.mp4 in public/.
+    videoUrl: '/showcase.mp4'
+  },
   links: {
     github: 'https://github.com/srph/careflix',
     discord: 'https://discord.com/users/103690620308041728',

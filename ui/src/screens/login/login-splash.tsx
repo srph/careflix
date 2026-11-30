@@ -29,7 +29,7 @@ export function Spinner() {
 export const DISCORD_BUTTON =
   'flex min-h-14 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[#5865f2] px-5.5 py-3 text-lg leading-snug font-semibold tracking-[-.01em] text-white transition-colors duration-150 hover:bg-[#4752c4] disabled:cursor-wait motion-reduce:transition-none'
 
-function DiscordButton({ state, onClick }: { state: string; onClick?: () => void }) {
+export function DiscordButton({ state, onClick }: { state: string; onClick?: () => void }) {
   // The label the page opened with is already there; every label after it fades up.
   const [previous, setPrevious] = useState(state)
   const [changed, setChanged] = useState(false)
@@ -75,6 +75,7 @@ export function LoginSplash({
   error,
   children,
   identity,
+  after,
   onDiscord,
   access = false
 }: {
@@ -82,6 +83,8 @@ export function LoginSplash({
   error?: string
   children?: ReactNode
   identity?: ReactNode
+  // Sits under the button: the login page's link to the showcase film.
+  after?: ReactNode
   onDiscord?: () => void
   access?: boolean
 }) {
@@ -159,6 +162,7 @@ export function LoginSplash({
           </p>
         )}
         {children || <DiscordButton state={state} onClick={onDiscord} />}
+        {after}
       </div>
       <span className="sr-only" role="status">
         {state === 'connecting' ? 'Opening Discord…' : state === 'welcome' ? 'Signed in. Taking you in…' : ''}

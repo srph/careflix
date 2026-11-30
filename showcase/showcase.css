@@ -1,0 +1,482 @@
+/*
+  The film's own chrome: the stage, the window the app sits in, captions, the reel and the end cards. The app itself
+  isn't styled here: its pages are in screens/, with the app's stylesheet (screens/app.css) and screen.css.
+*/
+
+:root {
+  /* The app's palette (Tailwind's taupe and pink), as tailwind.css sets it. */
+  --n50: oklch(98.6% 0.002 67.8);
+  --n300: oklch(86.8% 0.007 39.5);
+  --n400: oklch(71.4% 0.014 41.2);
+  --n500: oklch(54.7% 0.021 43.1);
+  --n700: oklch(36.7% 0.016 35.7);
+  --n800: oklch(26.8% 0.011 36.5);
+  --n900: oklch(21.4% 0.009 43.1);
+  --n950: oklch(14.7% 0.004 49.3);
+  --pink300: oklch(82.3% 0.12 346.018);
+  --pink400: oklch(71.8% 0.202 349.761);
+  --pink500: oklch(65.6% 0.241 354.308);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+body {
+  font-family: 'halyard-display', ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.43;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+svg {
+  display: block;
+  flex: none;
+}
+
+#stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--n950);
+  transform: translate(-50%, -50%) scale(var(--s, 1));
+}
+
+#glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(1100px 620px at 50% 44%, oklch(65.6% 0.241 354.308 / 0.13), transparent 70%);
+}
+
+/* ---------- The window and the app inside it ---------- */
+
+.win {
+  position: absolute;
+  top: 52px;
+  left: 192px;
+  width: 1536px;
+  height: 864px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--n950);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.09),
+    0 50px 120px rgb(0 0 0 / 0.65),
+    0 0 180px oklch(65.6% 0.241 354.308 / 0.16);
+}
+
+.cam {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  transform-origin: 0 0;
+  transform: scale(1.2);
+}
+
+iframe.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 720px;
+  border: 0;
+  background: var(--n950);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#cursor {
+  position: absolute;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+#cursor .arrow {
+  position: absolute;
+  top: -3px;
+  left: -5px;
+  transform-origin: 5px 3px;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.5));
+}
+
+#cursor .ripple {
+  position: absolute;
+  top: -18px;
+  left: -18px;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--pink300);
+  border-radius: 9999px;
+  opacity: 0;
+}
+
+/* ---------- Two screens, one room ---------- */
+
+.seat {
+  position: absolute;
+  top: 190px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 28px;
+  line-height: 1;
+  opacity: 0;
+}
+
+.seat img {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: var(--n800);
+}
+
+.seat b {
+  font-weight: 700;
+}
+
+.seat span {
+  color: var(--n400);
+}
+
+/* What a room's status line says, large, under its window. */
+.callout {
+  position: absolute;
+  top: 776px;
+  height: 56px;
+}
+
+.callout > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 56px;
+  padding: 0 24px 0 14px;
+  border-radius: 9999px;
+  background: var(--n800);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
+  font-size: 24px;
+  line-height: 1;
+  color: var(--n300);
+  white-space: nowrap;
+}
+
+.callout b {
+  font-weight: 700;
+  color: #fff;
+}
+
+.callout i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: var(--pink500);
+  color: #fff;
+  font-size: 11px;
+  font-style: normal;
+  letter-spacing: -0.1em;
+}
+
+#seat1,
+#callout1 {
+  left: 57px;
+}
+
+#seat2,
+#callout2 {
+  left: 973px;
+}
+
+/* ---------- The room's code, handed from one screen to the next ---------- */
+
+#baton {
+  position: absolute;
+  top: 300px;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+#baton span {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--n400);
+}
+
+#baton b {
+  font-size: 230px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Captions ---------- */
+
+#captions {
+  position: absolute;
+  top: 946px;
+  right: 192px;
+  left: 192px;
+  height: 100px;
+}
+
+.caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 48px;
+  opacity: 0;
+}
+
+.caption h2 {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.caption p {
+  font-size: 25px;
+  color: var(--n400);
+  text-align: right;
+}
+
+/* ---------- The reel: quick close-ups of the small things, in the same window ---------- */
+
+#reel {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+/* A blink of light on each cut. */
+#reel-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(900px 520px at 50% 44%, oklch(82.3% 0.12 346.018 / 0.9), transparent 70%);
+  opacity: 0;
+}
+
+#reel-note {
+  position: absolute;
+  top: 966px;
+  right: 192px;
+  font-size: 25px;
+  color: var(--n400);
+  opacity: 0;
+}
+
+/* Each shot's line, where the captions sit. */
+.reel-label {
+  position: absolute;
+  top: 946px;
+  left: 192px;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  opacity: 0;
+}
+
+/* ---------- How it's built ---------- */
+
+#hood {
+  position: absolute;
+  inset: 0;
+}
+
+.hood-title {
+  position: absolute;
+  top: 236px;
+  left: 192px;
+  font-size: 27px;
+  font-weight: 500;
+  color: var(--pink400);
+}
+
+.hood-lines {
+  position: absolute;
+  top: 316px;
+  left: 192px;
+  width: 900px;
+}
+
+.hood-lines p {
+  margin-bottom: 52px;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.stack {
+  position: absolute;
+  top: 316px;
+  left: 1230px;
+  display: flex;
+  gap: 88px;
+}
+
+.stack dt {
+  margin-bottom: 14px;
+  font-size: 22px;
+  color: var(--n500);
+}
+
+.stack dd {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+/* ---------- Outro ---------- */
+
+.lockup {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.wordmark {
+  font-size: 150px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--pink500);
+}
+
+.outro-line {
+  margin-top: 26px;
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.outro-credit {
+  margin-top: 60px;
+  font-size: 26px;
+  color: var(--n300);
+}
+
+.outro-repo {
+  margin-top: 8px;
+  font-size: 22px;
+  color: var(--n500);
+}
+
+.outro-films {
+  position: absolute;
+  right: 0;
+  bottom: 48px;
+  left: 0;
+  font-size: 17px;
+  color: var(--n500);
+}
+
+/* ---------- The page around the film ---------- */
+
+#loading {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--n950);
+  font-size: 28px;
+  color: var(--n500);
+}
+
+#controls {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.9), transparent);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+#controls.on,
+#controls:focus-within {
+  opacity: 1;
+}
+
+.record #controls {
+  display: none;
+}
+
+#play {
+  width: 76px;
+  height: 36px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--pink500);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#scrub {
+  flex: 1;
+  accent-color: var(--pink500);
+}
+
+#time {
+  width: 92px;
+  color: var(--n300);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+#play:focus-visible,
+#scrub:focus-visible {
+  outline: 2px solid var(--pink400);
+  outline-offset: 2px;
+}

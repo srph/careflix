@@ -1,0 +1,9 @@
+# Rendered by render.mjs
+stills/
+*.mp4
+
+# The clip the room plays is part of the film
+!clips/*.mp4
+
+# Music for the render: licensed per track, so it stays out of the repo
+music.*

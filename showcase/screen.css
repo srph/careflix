@@ -1,0 +1,32 @@
+/*
+  Loaded by every page in screens/, after the app's stylesheet. The pages are stills: showcase.js moves them, on the
+  film's clock, so nothing in them may move on the wall clock.
+*/
+
+*,
+*::before,
+*::after {
+  transition: none !important;
+  caret-color: transparent !important;
+}
+
+html {
+  overflow: hidden;
+  /* The app smooths its fonts on <body>; a film frame is a screenshot, so this keeps text weights true. */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scroll containers keep scrolling, without a bar in the picture. */
+* {
+  scrollbar-width: none;
+}
+
+/* The film's own text caret, placed where it types. */
+.film-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1.15em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: currentColor;
+}

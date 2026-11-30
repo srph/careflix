@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Careflix showcase</title>
+    <!-- The app's own fonts. The Halyard kit only serves the app's hosts and localhost. -->
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;700&amp;display=swap" rel="stylesheet" />
+    <link href="https://use.typekit.net/wta3dot.css" rel="stylesheet" />
+    <link rel="stylesheet" href="showcase.css" />
+  </head>
+  <body>
+    <!-- A 1920x1080 stage, scaled to fit the window. Everything on it is placed and animated by showcase.js. -->
+    <div id="stage" aria-label="Careflix showcase film">
+      <div id="glow"></div>
+
+      <!-- The app: pages photographed from the real UI by capture.mjs, 1280x720 each. #cam is the camera. -->
+      <div id="win" class="win">
+        <div id="cam" class="cam">
+          <div id="cursor">
+            <span class="ripple"></span>
+            <svg class="arrow" width="26" height="26" viewBox="0 0 26 26">
+              <path
+                d="M5 2.5v18l4.6-4.1 3.1 6.9 3-1.3-3.1-6.8h6.2z"
+                fill="#0b0b0f"
+                stroke="#fff"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Joyce's side of the room, for the scene where both screens stay in step. -->
+      <div id="win2" class="win"><div id="cam2" class="cam"></div></div>
+      <div class="seat" id="seat1">
+        <img src="../ui/src/assets/login/memoji-2.webp" alt="" /><b>Kier</b><span>Manila</span>
+      </div>
+      <div class="seat" id="seat2">
+        <img src="../ui/src/assets/login/memoji-1.webp" alt="" /><b>Joyce</b><span>Tokyo</span>
+      </div>
+      <div class="callout" id="callout1"></div>
+      <div class="callout" id="callout2"></div>
+
+      <!-- The room's code, large, as it's handed from Kier's screen to Joyce's. -->
+      <div id="baton"><span>Party code</span><b>482 913</b></div>
+
+      <div id="captions"></div>
+
+      <!-- A quick reel of the small things. Its shots play in the window above; this holds their lines. -->
+      <div id="reel">
+        <div id="reel-flash"></div>
+        <p id="reel-note">And the small things</p>
+      </div>
+
+      <section id="hood">
+        <h2 class="hood-title">How it's built</h2>
+        <div class="hood-lines">
+          <p>Play, pause and seek go to the server. Pusher brings them to everyone else.</p>
+          <p>Reactions and typing go browser to browser, and are never stored.</p>
+        </div>
+        <dl class="stack">
+          <div>
+            <dt>Front end</dt>
+            <dd>React 19</dd>
+            <dd>TypeScript 7</dd>
+            <dd>Vite 8</dd>
+            <dd>Tailwind CSS 4</dd>
+            <dd>React Router 8</dd>
+            <dd>TanStack Query 5</dd>
+            <dd>Base UI</dd>
+            <dd>Motion</dd>
+            <dd>Playwright</dd>
+          </div>
+          <div>
+            <dt>API</dt>
+            <dd>Laravel</dd>
+            <dd>PHP</dd>
+            <dd>MySQL</dd>
+            <dd>Pusher</dd>
+            <dd>Passport</dd>
+            <dd>Discord sign-in</dd>
+          </div>
+        </dl>
+      </section>
+
+      <div id="outro" class="lockup">
+        <span class="wordmark">Careflix</span>
+        <p class="outro-line">Bring popcorn. Bring feelings.</p>
+        <p class="outro-credit">Designed and built by Kier Borromeo</p>
+        <p class="outro-repo">github.com/srph/careflix</p>
+        <p class="outro-films">
+          On screen: Big Buck Bunny, Sintel, Caminandes and Tears of Steel © Blender Foundation, CC BY. The rest are in
+          the public domain.
+        </p>
+      </div>
+
+      <div id="loading">Loading the film…</div>
+    </div>
+
+    <div id="controls">
+      <button id="play" type="button" aria-label="Play or pause">Pause</button>
+      <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Scrub the film" />
+      <output id="time">0:00</output>
+    </div>
+
+    <script src="vendor/gsap.min.js"></script>
+    <script src="showcase.js"></script>
+  </body>
+</html>

@@ -56,7 +56,7 @@ install: install-api install-ui
 	@echo "==> Dependencies installed. Fill in api/.env and ui/.env, then set up the database:"
 	@echo "    make start:db"
 	@echo "    cd api && $(PHP) artisan migrate"
-	@echo "    cd api && $(PHP) artisan db:seed && $(PHP) artisan db:seed --class=ShowSeeder"
+	@echo "    cd api && $(PHP) artisan db:seed && $(PHP) artisan db:seed --class=FreeShowSeeder"
 	@echo "    cd api && $(PHP) artisan passport:install"
 
 install-api:

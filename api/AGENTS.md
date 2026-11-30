@@ -48,7 +48,8 @@ Party chat and activity feed are unified through a single polymorphic log:
 -   `ShowGroup` ([app/ShowGroup.php](app/ShowGroup.php)) — a season, belonging to a `Show`, `hasMany` `ShowVideo`.
 -   `ShowVideo` ([app/ShowVideo.php](app/ShowVideo.php)) — the actual playable file (`video_url`, `subtitle_url`, `duration`, `preview_image`). Belongs to a `Show`, and optionally to a `ShowGroup` (season) when the show is a series.
 -   Genres are a `belongsToMany` on `Show` and always eager-loaded.
--   [database/seeds/ShowSeeder.php](database/seeds/ShowSeeder.php) is a hardcoded list of real titles — handy as a reference for a fully-populated `shows` row. It also uses seeder-only pseudo-types `series:append-episodes`/`series:append-season` to extend an existing series; these never hit the DB as `title_type`.
+-   [database/seeds/FreeShowSeeder.php](database/seeds/FreeShowSeeder.php) seeds a library anyone may watch: Blender's open movies and public-domain films, streamed from the Internet Archive, with artwork in `public/seed/previews` (credits in `public/seed/CREDITS.md`). It adds to the library and skips titles it already added. Run `composer dump-autoload` once if artisan can't find the class.
+-   [database/seeds/ShowSeeder.php](database/seeds/ShowSeeder.php) replaces the library (it truncates) with the titles on `APP_CDN`. It is a hardcoded list of real titles — handy as a reference for a fully-populated `shows` row. It also uses seeder-only pseudo-types `series:append-episodes`/`series:append-season` to extend an existing series; these never hit the DB as `title_type`.
 
 ## Commands
 
@@ -57,7 +58,7 @@ composer install
 cp .env.example .env
 php artisan key:generate
 php artisan migrate
-php artisan db:seed && php artisan db:seed --class=ShowSeeder
+php artisan db:seed && php artisan db:seed --class=FreeShowSeeder # free titles; ShowSeeder for the CDN's library
 php artisan passport:install
 php artisan app:link-discord USER_ID DISCORD_USER_ID # existing account cutover
 php artisan serve   # or just hit the Valet-linked domain

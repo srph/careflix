@@ -90,7 +90,7 @@ php artisan key:generate
 - Run the migrations and provision Passport’s internal personal access client.
 ```bash
 php artisan migrate
-php artisan db:seed && php artisan db:seed --class=ShowSeeder
+php artisan db:seed && php artisan db:seed --class=FreeShowSeeder
 php artisan passport:install
 ```
 

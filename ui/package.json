@@ -20,7 +20,7 @@
   "dependencies": {
     "@base-ui/react": "1.9.0",
     "@tanstack/react-query": "^5.105.1",
-    "axios": "^0.18.0",
+    "axios": "^0.36.0",
     "border-beam": "1.4.1",
     "classnames": "2.5.1",
     "color-hash": "^1.0.3",
